@@ -1,0 +1,92 @@
+Network Diagnostic Tool
+
+Overview
+
+This tool performs outbound network connectivity checks from the local machine to verify access to required services. It is intended to help diagnose firewall, proxy, DNS, TLS, and routing issues in client environments.
+
+The tool is read-only, makes no system changes, and does not automatically transmit any data.
+
+⸻
+
+What This Tool Tests
+	1.	Port Connectivity (TCP)
+Verifies that the network can establish TCP connections to required hosts and ports.
+	2.	Reachability and Latency (TCP-based)
+Measures how long it takes to establish a TCP connection to regional endpoints as a proxy for network reachability.
+	3.	TLS Protocol Support
+Checks which TLS version is negotiated when connecting to a secure endpoint and verifies support for TLS 1.2 or higher.
+	4.	Certificate Trust
+Validates that the server’s TLS certificate chain is trusted by the local system.
+	5.	DNS Resolution (Domain Whitelisting)
+Confirms that required domains can be resolved to IP addresses by the local DNS resolver.
+	6.	Certificate Revocation Access
+Checks reachability of public certificate validation infrastructure (CRL).
+
+⸻
+
+What This Tool Does NOT Do
+	•	Does not open inbound ports
+	•	Does not modify firewall or system settings
+	•	Does not require administrator privileges
+	•	Does not capture or inspect network traffic
+	•	Does not automatically send results anywhere
+
+⸻
+
+How to Run
+
+Windows:
+Run the executable by double-clicking it, or from Command Prompt:
+
+network_tests.exe
+
+⸻
+
+Output
+
+A JSON results file is created in the same directory where the tool is run:
+
+network_results_YYYYMMDD_HHMMSS.json
+
+This file contains all test results in a human-readable format.
+
+⸻
+
+Results File Contents
+
+The results file includes:
+	•	Client IP address
+	•	Port connectivity test results
+	•	Reachability and latency measurements
+	•	TLS protocol version
+	•	Certificate trust status
+	•	DNS resolution status
+
+This file may be safely shared with your support contact.
+
+⸻
+
+Security and Trust
+
+This tool uses standard operating system networking APIs and performs only outbound network connections. It does not modify system configuration, collect personal data, or require elevated privileges.
+
+The Python source code is provided alongside the executable for transparency and review.
+
+⸻
+
+Source Code
+
+network_tests.py
+Provided for audit, review, or optional execution using Python 3.
+
+⸻
+
+Notes
+
+Windows may display a security warning when running an unsigned executable. This is expected behavior for internal diagnostic tools. File integrity may be verified using a provided hash, if supplied.
+
+⸻
+
+Support
+
+If you experience issues running the tool, please contact your support representative and include the generated JSON results file.
